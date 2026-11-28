@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Petualangan Rahasia Garuda Pancasila</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <header id="main-header" class="hidden">
+      <div class="header-title">
+        <img
+          src="assets/img/garuda1.svg"
+          alt="Garuda"
+          class="header-logo"
+          onerror="this.style.display = 'none'"
+        />
+        <span>Petualangan Rahasia Garuda Pancasila</span>
+      </div>
+      <div class="header-controls">
+        <span id="score-display" class="score-badge">⭐ Bintang: 0/6</span>
+        <button class="btn-nav" onclick="goLanding()">🏡 Awal</button>
+        <button class="btn-nav" onclick="goMenu()">🗺️ Peta Misi</button>
+      </div>
+    </header>
+
+    <div id="game-container" class="landing-mode">
+        <!-- SCREEN LANDING: AYO KENALI LAMBANG NEGARA GARUDA PANCASILA -->
+
+    <div id="screen-landing" class="screen active">
+        <div class="landing-scene">
+            <img src="assets/img/bg-sekolah.jpg" alt="" class="landing-background" aria-hidden="true">
+        <!-- Aksi user -->
+        <div class="landing-top-bar">
+        <button class="circle-icon-btn btn-glossy-home" onclick="goMenu()" title="Langsung ke Peta Misi">
+          <svg viewBox="0 0 64 64" class="svg-btn-icon">
+        <path d="M32 11 L11 29 H18 V50 H28 V37 H36 V50 H46 V29 H53 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+        </button>
+
+        <button class="circle-icon-btn btn-glossy-yellow" onclick="speak('Ayo kenali lambang negara Garuda Pancasila! Belajar sambil bermain, yuk! Klik tombol Mulai Petualangan!')" title="Dengarkan Suara">
+          <svg viewBox="0 0 64 64" class="svg-btn-icon">
+            <path d="M16 25 H25 L38 15 V49 L25 39 H16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>            
+            <line x1="44" y1="24" x2="51" y2="20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <line x1="45" y1="32" x2="53" y2="32" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <line x1="44" y1="40" x2="51" y2="44" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Papan Judul Utama -->
+      <div class="landing-hero-center">
+        <div class="sunburst-rays"></div>
+        <div class="landing-garuda-wrap">
+          <img src="assets/img/garuda1.svg" alt="Garuda Pancasila" class="landing-garuda-img">
+        </div>
+
+        <div class="wood-signboard">
+          <div class="wood-plank top-plank">Ayo, Kenali!</div>
+          <div class="wood-plank main-plank">
+            <span class="title-red">Lambang Negara</span>
+            <span class="title-gold">Garuda Pancasila?</span>
+          </div>
+          <div class="red-ribbon-tag">★ Belajar sambil bermain, yuk! ★</div>
+        </div>
+
+        <div class="landing-cta-group">
+          <button class="btn-start-adventure" onclick="startAdventure()">
+            <span>MULAI PETUALANGAN</span>
+          </button>
+        </div>
+    </div>
+
+    <!-- Karakter Rangga & Cinta -->
+      <div class="landing-characters">
+        <div class="landing-char-card">
+          <div class="char-illustration">
+            <img src="assets/img/rangga.svg" alt="Rangga" onload="this.classList.add('loaded')">
+            <span aria-hidden="true">👦🏻</span>
+          </div>
+          <div class="char-nameplate">Rangga</div>
+        </div>
+        <div class="landing-char-card">
+          <div class="char-illustration">
+            <img src="assets/img/cinta.svg" alt="Cinta" onload="this.classList.add('loaded')">
+            <span aria-hidden="true">👧🏻</span>
+          </div>
+          <div class="char-nameplate">Cinta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 0: MENU PETA MISI -->
+  <div id="screen-menu" class="screen mission-map-screen">
+    <div class="map-room">
+      <div class="map-bunting" aria-hidden="true"></div>
+
+      <div class="map-controls">
+        <button type="button" class="circle-icon-btn btn-glossy-home" onclick="goLanding()" aria-label="Kembali ke halaman awal" title="Halaman awal">
+          <svg viewBox="0 0 64 64" class="svg-btn-icon">
+        <path d="M32 11 L11 29 H18 V50 H28 V37 H36 V50 H46 V29 H53 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+        </button>
+        <button type="button" class="circle-icon-btn btn-glossy-yellow" onclick="speak('Pilih salah satu misi untuk memulai petualangan Garuda Pancasila!')" aria-label="Dengarkan petunjuk peta misi" title="Dengarkan petunjuk">
+          <svg viewBox="0 0 64 64" class="svg-btn-icon">
+            <path d="M16 25 H25 L38 15 V49 L25 39 H16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>            
+            <line x1="44" y1="24" x2="51" y2="20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <line x1="45" y1="32" x2="53" y2="32" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <line x1="44" y1="40" x2="51" y2="44" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="map-title-plaque">
+        <h1>Misi Garuda<br>Pancasila</h1>
+      </div>
+      <!-- <div class="map-characters" aria-hidden="true">
+        <img class="map-character map-character-rangga" src="assets/img/rangga.svg" alt="">
+        <img class="map-character map-character-cinta" src="assets/img/cinta.svg" alt="">
+      </div> -->
+      <svg class="mission-trail" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 108 272 C 180 260, 235 450, 312 493 C 390 535, 457 470, 516 376 C 588 290, 650 240, 720 259 C 820 280, 850 420, 924 480 C 1000 540, 1070 470, 1128 357" />
+      </svg>
+
+
+      <div class="map-mission-stops">
+        <div class="map-stop map-stop-1">
+          <button type="button" class="map-mission-button mission-color-red" id="card-game1" aria-label="Misi 1: Singkap Tirai Misteri" onclick="startScreen('screen-game1')">
+            <span class="map-mission-number">Misi 1</span>
+            <span class="map-mission-title">Mengenal Lambang Negara</span>
+          </button>
+        </div>
+        <div class="map-stop map-stop-2">
+          <button type="button" class="map-mission-button mission-color-purple" id="card-game2" aria-label="Misi 2: Bengkel Anatomi Garuda" onclick="startScreen('screen-game2')">
+            <span class="map-mission-number">Misi 2</span>
+            <span class="map-mission-title">Merakit Anatomi Tubuh Burung Garuda</span>
+          </button>
+        </div>
+        <div class="map-stop map-stop-3">
+          <button type="button" class="map-mission-button mission-color-green" id="card-game3" aria-label="Misi 3: Susun Pita Semboyan" onclick="startScreen('screen-game3')">
+            <span class="map-mission-number">Misi 3</span>
+            <span class="map-mission-title">Menyusun Pita Semboyan</span>
+          </button>
+        </div>
+        <div class="map-stop map-stop-4">
+          <button type="button" class="map-mission-button mission-color-blue" id="card-game4" aria-label="Misi 4: Kode Kemerdekaan" onclick="startScreen('screen-game4')">
+            <span class="map-mission-number">Misi 4</span>
+            <span class="map-mission-title">Mencocokkan Bulu Garuda</span>
+          </button>
+        </div>
+        <div class="map-stop map-stop-5">
+          <button type="button" class="map-mission-button mission-color-orange" id="card-game5" aria-label="Misi 5: Mesin Suara Sila" onclick="startScreen('screen-game5')">
+            <span class="map-mission-number">Misi 5</span>
+            <span class="map-mission-title">Mengenal Suara Sila</span>
+          </button>
+        </div>
+        <div class="map-stop map-stop-6">
+          <button type="button" class="map-mission-button mission-color-red" id="card-game6" aria-label="Misi 6: Cermin Sikap Baik" onclick="startScreen('screen-game6')">
+            <span class="map-mission-number">Misi 6</span>
+            <span class="map-mission-title">Mencerminkan Sikap Pancasila</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: CARI LAMBANG INDONESIA -->
+  <div id="screen-game1" class="screen">
+    <div class="instruction-box">
+      <div class="instruction-text">Ketuk tirai merah untuk menemukan Lambang Negara Indonesia!</div>
+      <button class="btn-speak" onclick="speak('Ketuk tirai merah untuk menemukan Lambang Negara Indonesia!')" aria-label="Dengarkan instruksi" title="Dengarkan Instruksi">
+        <svg viewBox="0 0 64 64" class="svg-btn-icon" aria-hidden="true">
+          <path d="M16 25 H25 L38 15 V49 L25 39 H16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="44" y1="24" x2="51" y2="20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="45" y1="32" x2="53" y2="32" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="44" y1="40" x2="51" y2="44" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="classroom-stage">
+      <!-- Dinding Atas: Foto Presiden, Garuda, Wakil Presiden -->
+      <div class="wall-portraits">
+        <div class="official-frame">
+          <div class="official-photo-box">
+            <img src="assets/img/presiden.jpg" alt="Presiden H. Prabowo Subianto" onerror="this.outerHTML='<div class=\'photo-fallback\'>👨‍💼</div>'">
+          </div>
+          <div class="official-caption">
+            <strong>H. Prabowo Subianto</strong>
+            <span>Presiden RI</span>
+          </div>
+        </div>
+
+        <div class="official-frame garuda-wall-frame">
+          <div class="official-photo-box garuda-box">
+            <img src="assets/img/garuda.jpg" alt="Garuda Pancasila" onerror="this.outerHTML='<div class=\'photo-fallback\'>🦅</div>'">
+          </div>
+          <div class="official-caption">
+            <strong>Garuda Pancasila</strong>
+            <span>Lambang Negara</span>
+          </div>
+        </div>
+
+        <div class="official-frame">
+          <div class="official-photo-box">
+            <img src="assets/img/wapres.jfif" alt="Wakil Presiden Gibran Rakabuming Raka" onerror="this.outerHTML='<div class=\'photo-fallback\'>👨‍💼</div>'">
+          </div>
+          <div class="official-caption">
+            <strong>Gibran Rakabuming Raka</strong>
+            <span>Wakil Presiden RI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Papan Tulis & Tiga Tirai -->
+       
+      <div class="blackboard-area">
+
+        <div class="curtains-row">
+          <button type="button" class="curtain-box" id="curtain-1" aria-label="Buka tirai Malaysia" onclick="openCurtain(1)">
+            <div class="curtain-content">
+              <img src="assets/img/malaysia.png" alt="Lambang Malaysia" class="curtain-image">
+              <strong class="curtain-caption">Malaysia</strong>
+            </div>
+            <span class="curtain-drape">Tirai 1<br>✨ Ketuk ✨</span>
+          </button>
+
+          <button type="button" class="curtain-box" id="curtain-2" aria-label="Buka tirai Garuda Pancasila" onclick="openCurtain(2)">
+            <div class="curtain-content">
+              <img src="assets/img/garuda1.svg" alt="Garuda Pancasila Indonesia" class="curtain-image curtain-image-garuda">
+              <strong class="curtain-caption">Garuda Pancasila</strong>
+            </div>
+            <span class="curtain-drape">Tirai 2<br>✨ Ketuk ✨</span>
+          </button>
+
+          <button type="button" class="curtain-box" id="curtain-3" aria-label="Buka tirai Singapura" onclick="openCurtain(3)">
+            <div class="curtain-content">
+              <img src="assets/img/singapura.png" alt="Lambang Singapura" class="curtain-image">
+              <strong class="curtain-caption">Singapura</strong>
+            </div>
+            <span class="curtain-drape">Tirai 3<br>✨ Ketuk ✨</span>
+          </button>
+        </div>
+          
+      </div>
+      <div class="character-side">
+          <div class="char-avatar">
+              <img src="assets/img/rangga.svg" alt="Ilustrasi Rangga">
+          </div>    
+          <div class="char-name">Rangga</div>
+        </div>
+      <div class="character-side">
+          <div class="char-avatar">
+              <img src="assets/img/cinta.svg" alt="Ilustrasi Cinta">
+          </div>
+          <div class="char-name">Cinta</div>
+        </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: BENGKEL ANATOMI GARUDA -->
+  <div id="screen-game2" class="screen">
+    <div class="instruction-box">
+      <div class="instruction-text">Seret (atau ketuk lalu pilih tempatnya) bagian tubuh Burung Garuda ke siluet papan kayu!</div>
+      <button class="btn-speak" onclick="speak('Pasangkan bagian-bagian Burung Garuda ke tempat yang tepat pada siluet papan kayu!')" aria-label="Dengarkan instruksi" title="Dengarkan instruksi">
+        <svg viewBox="0 0 64 64" class="svg-btn-icon" aria-hidden="true">
+          <path d="M16 25 H25 L38 15 V49 L25 39 H16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="44" y1="24" x2="51" y2="20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="45" y1="32" x2="53" y2="32" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="44" y1="40" x2="51" y2="44" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="anatomy-layout">
+      <div class="wood-board">
+        <div class="silhouette-grid">
+          <div class="drop-slot" style="grid-area: head;" data-target="head" ondragover="allowDrop(event)" ondrop="dropPiece(event)" onclick="tapSlot('head')">
+            <span>Kepala Menoleh ke Kanan</span>
+          </div>
+          <div class="drop-slot" style="grid-area: wingL;" data-target="wingL" ondragover="allowDrop(event)" ondrop="dropPiece(event)" onclick="tapSlot('wingL')">
+            <span>Sayap Kiri</span>
+          </div>
+          <div class="drop-slot" style="grid-area: shield;" data-target="shield" ondragover="allowDrop(event)" ondrop="dropPiece(event)" onclick="tapSlot('shield')">
+            <span>Perisai Dada (5 Sila)</span>
+          </div>
+          <div class="drop-slot" style="grid-area: wingR;" data-target="wingR" ondragover="allowDrop(event)" ondrop="dropPiece(event)" onclick="tapSlot('wingR')">
+            <span>Sayap Kanan</span>
+          </div>
+          <div class="drop-slot" style="grid-area: claws;" data-target="claws" ondragover="allowDrop(event)" ondrop="dropPiece(event)" onclick="tapSlot('claws')">
+            <span>Cakar & Pita Semboyan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="parts-tray" id="anatomy-tray">
+        <div class="puzzle-piece" id="piece-shield" draggable="true" ondragstart="dragPiece(event, 'shield')" onclick="selectPiece('shield')">
+          <div style="font-size: 2.3rem;">🛡️</div>
+          <strong>Perisai 5 Sila</strong>
+        </div>
+        <div class="puzzle-piece" id="piece-head" draggable="true" ondragstart="dragPiece(event, 'head')" onclick="selectPiece('head')">
+          <div style="font-size: 2.3rem;">🦅➡️</div>
+          <strong>Kepala Garuda</strong>
+        </div>
+        <div class="puzzle-piece" id="piece-wingR" draggable="true" ondragstart="dragPiece(event, 'wingR')" onclick="selectPiece('wingR')">
+          <div style="font-size: 2.3rem;">🪽✨</div>
+          <strong>Sayap Emas Kanan</strong>
+        </div>
+        <div class="puzzle-piece" id="piece-claws" draggable="true" ondragstart="dragPiece(event, 'claws')" onclick="selectPiece('claws')">
+          <div style="font-size: 2.3rem;">🐾📜</div>
+          <strong>Cakar & Pita Putih</strong>
+        </div>
+        <div class="puzzle-piece" id="piece-wingL" draggable="true" ondragstart="dragPiece(event, 'wingL')" onclick="selectPiece('wingL')" style="grid-column: span 2;">
+          <div style="font-size: 2.3rem;">✨🪽</div>
+          <strong>Sayap Emas Kiri</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: SUSUN PITA SEMBOYAN -->
+  <div id="screen-game3" class="screen">
+    <div class="instruction-box">
+      <div class="instruction-text">Ketuk kartu huruf acak secara berurutan (1 → 2 → 3) untuk menyusun kalimat <b>BHINNEKA TUNGGAL IKA</b>!</div>
+      <button class="btn-speak" onclick="speak('Susun kartu huruf acak menjadi kalimat Bhinneka Tunggal Ika secara berurutan!')" aria-label="Dengarkan instruksi" title="Dengarkan instruksi">
+        <svg viewBox="0 0 64 64" class="svg-btn-icon" aria-hidden="true">
+          <path d="M16 25 H25 L38 15 V49 L25 39 H16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="44" y1="24" x2="51" y2="20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="45" y1="32" x2="53" y2="32" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="44" y1="40" x2="51" y2="44" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="ribbon-stage">
+      <div class="garuda-claws-art">🦅<br>🐾 &nbsp; 🐾</div>
+      <div class="ribbon-banner" id="semboyan-ribbon">
+        <div class="word-slot" id="slot-1">1. Kata Pertama</div>
+        <div class="word-slot" id="slot-2">2. Kata Kedua</div>
+        <div class="word-slot" id="slot-3">3. Kata Ketiga</div>
+      </div>
+
+      <div class="scrambled-cards">
+        <button class="scramble-btn" id="btn-word-2" onclick="pickSemboyanWord(2, 'TUNGGAL')">U - T - L - N - G - A - G</button>
+        <button class="scramble-btn" id="btn-word-1" onclick="pickSemboyanWord(1, 'BHINNEKA')">B - H - N - I - N - K - E - A</button>
+        <button class="scramble-btn" id="btn-word-3" onclick="pickSemboyanWord(3, 'IKA')">K - A - I</button>
+      </div>
+
+      <div id="teacher-semboyan-box" style="display:none; margin-top: 22px; background: #e8fff0; border: 3px solid var(--green); border-radius: 18px; padding: 14px; align-items: center; gap: 14px; justify-content: center;">
+        <img src="assets/img/buguru2.svg" alt="Ilustrasi Ibu Guru" style="width: 102px; height: 102px; object-fit: contain;">
+        <div style="text-align: left;">
+          <strong style="color: var(--green); font-size: 1.15rem;">Ibu Guru:</strong>
+          <p style="margin: 4px 0 0; font-size: 1.05rem;">"Luar biasa! <b>Bhinneka Tunggal Ika</b> artinya berbeda-beda tetapi tetap satu jua!"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: PETUALANGAN KODE KEMERDEKAAN -->
+  <div id="screen-game4" class="screen">
+    <div class="instruction-box">
+      <div class="instruction-text">Ketuk bagian bulu Garuda di sebelah kiri, lalu ketuk angka jumlah bulunya di sebelah kanan!</div>
+      <button class="btn-speak" onclick="speak('Ketuk bagian bulu Garuda di kiri, lalu ketuk angka jumlah bulunya di sebelah kanan!')" aria-label="Dengarkan instruksi" title="Dengarkan instruksi">
+        <svg viewBox="0 0 64 64" class="svg-btn-icon" aria-hidden="true">
+          <path d="M16 25 H25 L38 15 V49 L25 39 H16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="44" y1="24" x2="51" y2="20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="45" y1="32" x2="53" y2="32" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="44" y1="40" x2="51" y2="44" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="match-container">
+      <div class="match-col">
+        <div class="match-item" id="feather-sayap" onclick="selectFeather('sayap', 17, 'Bulu sayap berjumlah 17 helai!')">
+          <span>🪽 Bulu Sayap</span>
+          <span>👉</span>
+        </div>
+        <div class="match-item" id="feather-ekor" onclick="selectFeather('ekor', 8, 'Bulu ekor berjumlah 8 helai!')">
+          <span>🦚 Bulu Ekor</span>
+          <span>👉</span>
+        </div>
+        <div class="match-item" id="feather-pangkal" onclick="selectFeather('pangkal', 19, 'Bulu pangkal ekor berjumlah 19 helai!')">
+          <span>🪶 Bulu Pangkal Ekor</span>
+          <span>👉</span>
+        </div>
+        <div class="match-item" id="feather-leher" onclick="selectFeather('leher', 45, 'Bulu leher berjumlah 45 helai!')">
+          <span>🦅 Bulu Leher</span>
+          <span>👉</span>
+        </div>
+      </div>
+
+      <div class="match-col">
+        <div class="match-item" id="num-8" onclick="selectNumber(8)">
+          <span>🔢 Angka <b>8</b></span>
+          <span>(Bulan Agustus)</span>
+        </div>
+        <div class="match-item" id="num-45" onclick="selectNumber(45)">
+          <span>🔢 Angka <b>45</b></span>
+          <span>(Tahun 1945)</span>
+        </div>
+        <div class="match-item" id="num-17" onclick="selectNumber(17)">
+          <span>🔢 Angka <b>17</b></span>
+          <span>(Tanggal 17)</span>
+        </div>
+        <div class="match-item" id="num-19" onclick="selectNumber(19)">
+          <span>🔢 Angka <b>19</b></span>
+          <span>(Tahun 1945)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="independence-banner" id="independence-banner">
+      🎉 17 - 8 - 1945 : Hari Kemerdekaan Indonesia! 🇮🇩
+    </div>
+  </div>
+
+  <!-- SCREEN 5: MESIN SUARA SILA -->
+  <div id="screen-game5" class="screen">
+    <div class="instruction-box">
+      <div class="instruction-text">Dengarkan bunyi sila di bawah ini, lalu pilih simbol perisainya yang tepat! (<span id="sila-progress">Ronde 1/5</span>)</div>
+      <button class="btn-speak" onclick="speakCurrentSila()" aria-label="Dengarkan instruksi" title="Dengarkan instruksi">
+        <svg viewBox="0 0 64 64" class="svg-btn-icon" aria-hidden="true">
+          <path d="M16 25 H25 L38 15 V49 L25 39 H16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="44" y1="24" x2="51" y2="20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="45" y1="32" x2="53" y2="32" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="44" y1="40" x2="51" y2="44" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sound-box">
+      <div style="font-size: 1rem; opacity: 0.9;">Bunyi Sila Pancasila:</div>
+      <div class="sila-text-display" id="sila-prompt-text">Sila ke-1: Ketuhanan Yang Maha Esa</div>
+      <button class="btn-replay-audio" onclick="speakCurrentSila()">🔊 Dengarkan Suara Sila</button>
+    </div>
+
+    <div class="symbol-options" id="sila-options-grid"></div>
+  </div>
+
+  <!-- SCREEN 6: CERMIN SIKAP BAIK -->
+  <div id="screen-game6" class="screen">
+    <div class="instruction-box">
+      <div class="instruction-text">Amati gambar kegiatan di dalam cermin, lalu pilih simbol sila Pancasila yang sesuai! (<span id="mirror-progress">Ronde 1/4</span>)</div>
+      <button class="btn-speak" onclick="speakCurrentMirror()" aria-label="Dengarkan instruksi" title="Dengarkan instruksi">
+        <svg viewBox="0 0 64 64" class="svg-btn-icon" aria-hidden="true">
+          <path d="M16 25 H25 L38 15 V49 L25 39 H16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="44" y1="24" x2="51" y2="20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="45" y1="32" x2="53" y2="32" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="44" y1="40" x2="51" y2="44" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mirror-frame">
+      <div class="mirror-scene-icon" id="mirror-icon">🙏</div>
+      <div class="mirror-scene-text" id="mirror-text">Anak-anak berdoa bersama sebelum mulai belajar di kelas.</div>
+    </div>
+
+    <div class="symbol-options" id="mirror-options-grid"></div>
+  </div>
+
+</div>
+
+<!-- FEEDBACK POP-UP MODAL -->
+<div class="modal-overlay" id="feedback-modal">
+  <div class="modal-card" id="modal-card">
+    <div class="modal-icon" id="modal-icon">✅</div>
+    <h2 class="modal-title" id="modal-title">Hebat!</h2>
+    <p class="modal-msg" id="modal-msg">Jawabanmu benar sekali!</p>
+    <button class="btn-modal" id="modal-btn" onclick="closeModal()">Lanjut</button>
+  </div>
+</div>
+<script src="script.js"></script>
+  </body>
+</html>
